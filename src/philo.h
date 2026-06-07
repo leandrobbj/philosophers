@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 16:30:08 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 01:56:45 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/07 11:28:42 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ typedef struct s_philo
 }	t_philo;
 
 typedef struct s_data
-{	
+{
 	int				philos_num;
 	int				meals_num;
 	long long		die_time;
@@ -52,31 +52,25 @@ typedef struct s_data
 	t_philo			*philos;
 }	t_data;
 
-
 void		check_args(int ac, char **av);
 void		check_limits(int ac, char **av, t_data *d);
 void		init_data(t_data *d);
 void		init_mutexes(t_data *d);
 void		init_philosophers(t_data *d);
-
 void		run_simulation(t_data *d);
 void		*monitor_routine(void *arg);
 void		check_death(t_data *d, t_philo *p);
 void		check_meals(t_data *d, t_philo *p);
-
 void		*philo_routine(void *arg);
 void		action_eat(t_philo *p);
 void		action_print(t_data *d, int index, char *str);
-
 int			is_running(t_data *d);
 void		ft_sleep_ms(t_data *d, long long total);
 long long	ft_time_ms(void);
 void		ft_putstr_fd(char *s, int fd);
 int			ft_atoi_safe(const char *nptr, int *result);
-
 void		clean_exit_error(t_data *d, int i, char flag, char *err);
 void		join_destroy_free(t_data *d, int i, char flag);
 void		destroy_mutexes(t_data *d, int i);
-void		exit_error(char *str ,int i);
-
+void		exit_error(char *str, int i);
 #endif

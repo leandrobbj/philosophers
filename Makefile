@@ -6,7 +6,7 @@
 #    By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/18 19:46:58 by lbraga            #+#    #+#              #
-#    Updated: 2026/06/07 01:39:54 by lbraga           ###   ########.fr        #
+#    Updated: 2026/06/07 11:19:15 by lbraga           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,8 +19,8 @@ RM		=	rm -rf
 OBJDIR	=	obj
 OBJ		=	$(SRC:src/%.c=$(OBJDIR)/%.o)
 
-SRC		=	src/0_main.c src/1_parse.c src/2_simulation.c src/3_actions.c \
-			src/4_exit.c src/5_utils.c 
+SRC		=	src/0_main.c src/1_parse.c src/2_actions.c src/3_exit.c \
+			src/4_utils.c
 
 all: $(NAME)
 $(NAME): $(OBJDIR) $(OBJ) 

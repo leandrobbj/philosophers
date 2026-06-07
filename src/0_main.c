@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   0_main.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 01:16:41 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/07 11:29:49 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,55 @@ int	main(int ac, char **av)
 	run_simulation(&data);
 	join_destroy_free(&data, data.philos_num, 't');
 	return (0);
+}
+
+void	run_simulation(t_data *d)
+{
+	int			i;
+	pthread_t	monitor;
+
+	i = 0;
+	while (i < d->philos_num)
+	{
+		if (pthread_create(&d->threads[i], NULL, philo_routine, &d->philos[i]))
+			clean_exit_error(d, i, 't', "error: thread_create");
+		i++;
+	}
+	if (pthread_create(&monitor, NULL, monitor_routine, d))
+		clean_exit_error(d, i, 't', "error: thread_create");
+	pthread_join(monitor, NULL);
+}
+
+void	*philo_routine(void *arg)
+{
+	t_philo	*p;
+
+	p = (t_philo *)arg;
+	if (p->index % 2 != 0)
+		ft_sleep_ms(p->data, p->data->eat_time / 2);
+	while (is_running(p->data))
+	{
+		if (p->meals == 0)
+			break ;
+		action_eat(p);
+		action_print(p->data, p->index, "is sleeping");
+		ft_sleep_ms(p->data, p->data->slp_time);
+		action_print(p->data, p->index, "is thinking");
+		usleep(500);
+	}
+	return (NULL);
+}
+
+void	*monitor_routine(void *arg)
+{
+	t_data	*data;
+
+	data = (t_data *)arg;
+	while (is_running(data))
+	{
+		usleep(1000);
+		check_death(data, data->philos);
+		check_meals(data, data->philos);
+	}
+	return (NULL);
 }

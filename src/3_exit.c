@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   4_exit.c                                           :+:      :+:    :+:   */
+/*   3_exit.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 01:41:58 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/07 11:36:23 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	clean_exit_error(t_data *d, int i, char flag, char *err)
 void	join_destroy_free(t_data *d, int i, char flag)
 {
 	pthread_mutex_lock(&d->run_mtx);
-	d->running= 0;
+	d->running = 0;
 	pthread_mutex_unlock(&d->run_mtx);
 	if (flag)
 	{
@@ -50,7 +50,7 @@ void	destroy_mutexes(t_data *d, int i)
 	pthread_mutex_destroy(&d->print_mtx);
 }
 
-void	exit_error(char *str ,int i)
+void	exit_error(char *str, int i)
 {
 	if (str)
 		ft_putstr_fd(str, STDERR_FILENO);

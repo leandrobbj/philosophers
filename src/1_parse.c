@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 01:38:38 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/07 11:35:45 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,20 +68,20 @@ void	check_limits(int ac, char **av, t_data *d)
 }
 
 void	init_data(t_data *d)
-{	
+{
 	d->running = 1;
 	d->meals_mtx = malloc(sizeof(pthread_mutex_t) * d->philos_num);
 	d->forks_mtx = malloc(sizeof(pthread_mutex_t) * d->philos_num);
 	d->threads = malloc(sizeof(pthread_t) * d->philos_num);
 	d->philos = malloc(sizeof(t_philo) * d->philos_num);
-	if(!d->meals_mtx || !d->forks_mtx || !d->threads || !d->philos)
+	if (!d->meals_mtx || !d->forks_mtx || !d->threads || !d->philos)
 		clean_exit_error(d, 0, 0, "error: alloc_memory");
 }
 
 void	init_mutexes(t_data *d)
 {
-	int i;
-	
+	int	i;
+
 	if (pthread_mutex_init(&d->run_mtx, NULL))
 		clean_exit_error(d, 0, 0, "error: init_mutex");
 	if (pthread_mutex_init(&d->print_mtx, NULL))
@@ -107,7 +107,7 @@ void	init_philosophers(t_data *d)
 {
 	int		i;
 	t_philo	*p;
-	
+
 	i = 0;
 	p = d->philos;
 	while (i < d->philos_num)

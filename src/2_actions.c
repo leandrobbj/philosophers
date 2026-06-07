@@ -1,36 +1,63 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   3_actions.c                                        :+:      :+:    :+:   */
+/*   2_actions.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 02:13:48 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/07 11:28:04 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	*philo_routine(void *arg)
+void	check_death(t_data *d, t_philo *p)
 {
-	t_philo	*p;
-	
-	p = (t_philo *)arg;
-	
-	if (p->index % 2 != 0)
-		ft_sleep_ms(p->data, p->data->eat_time / 2);
-	while (is_running(p->data))
+	int			i;
+	long long	time;
+
+	i = 0;
+	while (i < d->philos_num)
 	{
-		if (p->meals == 0)
-			break;
-		action_eat(p);
-		action_print(p->data, p->index, "is sleeping");
-		ft_sleep_ms(p->data, p->data->slp_time);
-		action_print(p->data, p->index, "is thinking");
-		usleep(500);
+		pthread_mutex_lock(p[i].meal_mtx);
+		time = ft_time_ms() - p[i].last_meal;
+		if (time > d->die_time)
+		{
+			pthread_mutex_lock(&d->run_mtx);
+			d->running = 0;
+			pthread_mutex_unlock(&d->run_mtx);
+			pthread_mutex_unlock(p[i].meal_mtx);
+			printf("%lld %d %s\n", time, p[i].index + 1, "died");
+			return ;
+		}
+		pthread_mutex_unlock(p[i].meal_mtx);
+		i++;
 	}
-	return (NULL);
+}
+
+void	check_meals(t_data *d, t_philo *p)
+{
+	int	i;
+
+	if (d->meals_num == -1)
+		return ;
+	i = 0;
+	while (i < d->philos_num)
+	{
+		pthread_mutex_lock(p[i].meal_mtx);
+		if (p[i].meals != 0)
+		{
+			pthread_mutex_unlock(p[i].meal_mtx);
+			return ;
+		}
+		pthread_mutex_unlock(p[i].meal_mtx);
+		i++;
+	}
+	pthread_mutex_lock(&d->run_mtx);
+	d->running = 0;
+	pthread_mutex_unlock(&d->run_mtx);
+	printf("All meals have been eaten\n");
 }
 
 void	action_eat(t_philo *p)
@@ -41,13 +68,13 @@ void	action_eat(t_philo *p)
 	{
 		ft_sleep_ms(p->data, p->data->die_time);
 		pthread_mutex_unlock(p->fork_one);
-		return;
+		return ;
 	}
 	pthread_mutex_lock(p->fork_two);
 	action_print(p->data, p->index, "has taken a fork");
 	pthread_mutex_lock(p->meal_mtx);
-	p->last_meal = ft_time_ms();
 	action_print(p->data, p->index, "is eating");
+	p->last_meal = ft_time_ms();
 	if (p->meals > 0)
 		p->meals--;
 	ft_sleep_ms(p->data, p->data->eat_time);
