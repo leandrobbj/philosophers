@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 11:29:49 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/07 12:05:29 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,11 @@ void	*philo_routine(void *arg)
 	{
 		if (p->meals == 0)
 			break ;
+		if (p->data->philos_num == 1)
+		{
+			action_print(p->data, p->index, "has taken a fork");
+			break ;
+		}
 		action_eat(p);
 		action_print(p->data, p->index, "is sleeping");
 		ft_sleep_ms(p->data, p->data->slp_time);

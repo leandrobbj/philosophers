@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 11:28:04 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/07 12:04:12 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,12 +64,6 @@ void	action_eat(t_philo *p)
 {
 	pthread_mutex_lock(p->fork_one);
 	action_print(p->data, p->index, "has taken a fork");
-	if (p->data->philos_num == 1)
-	{
-		ft_sleep_ms(p->data, p->data->die_time);
-		pthread_mutex_unlock(p->fork_one);
-		return ;
-	}
 	pthread_mutex_lock(p->fork_two);
 	action_print(p->data, p->index, "has taken a fork");
 	pthread_mutex_lock(p->meal_mtx);
