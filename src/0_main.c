@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 14:33:09 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 16:12:04 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	*philo_routine(void *arg)
 		action_print(p->data, ft_time_ms(), p->index, "is sleeping");
 		ft_sleep_ms(p->data, p->data->slp_time);
 		action_print(p->data, ft_time_ms(), p->index, "is thinking");
-		usleep(500);
+		usleep(1000);
 	}
 	return (NULL);
 }
@@ -74,9 +74,9 @@ void	*monitor_routine(void *arg)
 	data = (t_data *)arg;
 	while (is_running(data))
 	{
-		usleep(500);
 		check_death(data, data->philos);
 		check_meals(data, data->philos);
+		usleep(100);
 	}
 	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 15:04:33 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 16:02:33 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	check_meals(t_data *d, t_philo *p)
 {
 	int	i;
 
-	if (d->meals_num == -1)
+	if (!is_running(d) || d->meals_num == -1)
 		return ;
 	i = 0;
 	while (i < d->philos_num)
@@ -71,7 +71,7 @@ void	action_eat(t_philo *p)
 	action_print(p->data, p->last_meal, p->index, "is eating");
 	if (p->meals > 0)
 		p->meals--;
-	pthread_mutex_unlock(p->meal_mtx);	
+	pthread_mutex_unlock(p->meal_mtx);
 	ft_sleep_ms(p->data, p->data->eat_time);
 	pthread_mutex_unlock(p->fork_two);
 	pthread_mutex_unlock(p->fork_one);
