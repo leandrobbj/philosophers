@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 16:30:08 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 21:57:18 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 22:05:23 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@
 
 # define PHILOS_MAX 200
 # define MEALS_MAX 10000
-# define TIME_MAX 60000LL //60000ms = 1min
-# define EVEN_DELAY 1000
+# define TIME_MAX 60000LL	//60000ms = 1min
+# define EVEN_DELAY 1000	//1ms
 # define THINK_DELAY 500
-# define MONITOR_DELAY 500
+# define MONITOR_DELAY 100
 # define SLEEP_DELAY 1000
 
 typedef struct s_philo
