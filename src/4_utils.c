@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 16:16:49 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 21:19:13 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,6 @@ int	is_running(t_data *d)
 	status = d->running;
 	pthread_mutex_unlock(&d->run_mtx);
 	return (status);
-}
-
-void	ft_sleep_ms(t_data *d, long long total)
-{
-	long long	time;
-
-	time = ft_time_ms();
-	while (is_running(d) && (ft_time_ms() - time) < total)
-		usleep(500);
 }
 
 long long	ft_time_ms(void)

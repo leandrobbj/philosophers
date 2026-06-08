@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 16:30:08 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 13:53:17 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 21:18:39 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 typedef struct s_philo
 {
 	struct s_data	*data;
-	int				index;
+	int				id;
 	int				meals;
 	long long		last_meal;
 	pthread_mutex_t	*meal_mtx;
@@ -63,9 +63,9 @@ void		*philo_routine(void *arg);
 void		check_death(t_data *d, t_philo *p);
 void		check_meals(t_data *d, t_philo *p);
 void		action_eat(t_philo *p);
-void		action_print(t_data *d, long long time, int index, char *str);
+void		action_print(t_data *d, long long time, int id, char *str);
+void		action_sleep(t_data *d, long long total);
 int			is_running(t_data *d);
-void		ft_sleep_ms(t_data *d, long long total);
 long long	ft_time_ms(void);
 void		ft_putstr_fd(char *s, int fd);
 int			ft_atoi_safe(const char *nptr, int *result);

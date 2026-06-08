@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 11:35:45 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 21:03:59 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,11 +113,11 @@ void	init_philosophers(t_data *d)
 	while (i < d->philos_num)
 	{
 		p[i].data = d;
-		p[i].index = i;
+		p[i].id = i + 1;
 		p[i].meals = d->meals_num;
 		p[i].last_meal = d->start_time;
 		p[i].meal_mtx = &d->meals_mtx[i];
-		if (i % 2 == 0)
+		if (p[i].id % 2 != 0)
 		{
 			p[i].fork_one = &d->forks_mtx[(i + 1) % d->philos_num];
 			p[i].fork_two = &d->forks_mtx[i];

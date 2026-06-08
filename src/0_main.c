@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 16:12:04 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 21:18:29 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,19 +49,19 @@ void	*philo_routine(void *arg)
 	t_philo	*p;
 
 	p = (t_philo *)arg;
-	if (p->index % 2 != 0)
-		ft_sleep_ms(p->data, p->data->eat_time / 2);
+	if (p->id % 2 == 0)
+		usleep(1000);
 	while (is_running(p->data) && p->meals != 0)
 	{
 		if (p->data->philos_num == 1)
 		{
-			action_print(p->data, ft_time_ms(), p->index, "has taken a fork");
+			action_print(p->data, ft_time_ms(), p->id, "has taken a fork");
 			break ;
 		}
 		action_eat(p);
-		action_print(p->data, ft_time_ms(), p->index, "is sleeping");
-		ft_sleep_ms(p->data, p->data->slp_time);
-		action_print(p->data, ft_time_ms(), p->index, "is thinking");
+		action_print(p->data, ft_time_ms(), p->id, "is sleeping");
+		action_sleep(p->data, p->data->slp_time);
+		action_print(p->data, ft_time_ms(), p->id, "is thinking");
 		usleep(1000);
 	}
 	return (NULL);
