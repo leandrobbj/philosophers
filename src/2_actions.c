@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 21:19:22 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 21:57:35 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,5 +94,5 @@ void	action_sleep(t_data *d, long long total)
 
 	time = ft_time_ms();
 	while (is_running(d) && (ft_time_ms() - time) < total)
-		usleep(500);
+		usleep(SLEEP_DELAY);
 }
