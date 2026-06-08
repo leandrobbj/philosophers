@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 16:30:08 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 11:28:42 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 13:53:17 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # include <sys/time.h>
 # include <pthread.h>
 
-# define PHILOS_MAX 300
+# define PHILOS_MAX 200
 # define MEALS_MAX 10000
 # define TIME_MAX 60000LL //60000ms = 1min
 
@@ -59,11 +59,11 @@ void		init_mutexes(t_data *d);
 void		init_philosophers(t_data *d);
 void		run_simulation(t_data *d);
 void		*monitor_routine(void *arg);
+void		*philo_routine(void *arg);
 void		check_death(t_data *d, t_philo *p);
 void		check_meals(t_data *d, t_philo *p);
-void		*philo_routine(void *arg);
 void		action_eat(t_philo *p);
-void		action_print(t_data *d, int index, char *str);
+void		action_print(t_data *d, long long time, int index, char *str);
 int			is_running(t_data *d);
 void		ft_sleep_ms(t_data *d, long long total);
 long long	ft_time_ms(void);
@@ -73,4 +73,5 @@ void		clean_exit_error(t_data *d, int i, char flag, char *err);
 void		join_destroy_free(t_data *d, int i, char flag);
 void		destroy_mutexes(t_data *d, int i);
 void		exit_error(char *str, int i);
+
 #endif

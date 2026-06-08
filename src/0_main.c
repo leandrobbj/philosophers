@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 12:05:29 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 14:33:09 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,19 +51,17 @@ void	*philo_routine(void *arg)
 	p = (t_philo *)arg;
 	if (p->index % 2 != 0)
 		ft_sleep_ms(p->data, p->data->eat_time / 2);
-	while (is_running(p->data))
+	while (is_running(p->data) && p->meals != 0)
 	{
-		if (p->meals == 0)
-			break ;
 		if (p->data->philos_num == 1)
 		{
-			action_print(p->data, p->index, "has taken a fork");
+			action_print(p->data, ft_time_ms(), p->index, "has taken a fork");
 			break ;
 		}
 		action_eat(p);
-		action_print(p->data, p->index, "is sleeping");
+		action_print(p->data, ft_time_ms(), p->index, "is sleeping");
 		ft_sleep_ms(p->data, p->data->slp_time);
-		action_print(p->data, p->index, "is thinking");
+		action_print(p->data, ft_time_ms(), p->index, "is thinking");
 		usleep(500);
 	}
 	return (NULL);
@@ -76,7 +74,7 @@ void	*monitor_routine(void *arg)
 	data = (t_data *)arg;
 	while (is_running(data))
 	{
-		usleep(1000);
+		usleep(500);
 		check_death(data, data->philos);
 		check_meals(data, data->philos);
 	}

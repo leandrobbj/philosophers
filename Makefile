@@ -6,14 +6,14 @@
 #    By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/18 19:46:58 by lbraga            #+#    #+#              #
-#    Updated: 2026/06/07 11:19:15 by lbraga           ###   ########.fr        #
+#    Updated: 2026/06/08 12:36:02 by lbraga           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME	=	philo
 HEADER	=	src/philo.h
-CC		=	cc
-CFLAGS	=	-Wall -Wextra -Werror -I.
+CC		=	clang
+CFLAGS	=	-Wall -Wextra -Werror -I. 
 LDFLAGS	=	-pthread
 RM		=	rm -rf
 OBJDIR	=	obj
