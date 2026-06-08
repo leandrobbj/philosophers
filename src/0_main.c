@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 21:18:29 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/08 21:49:09 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	*philo_routine(void *arg)
 
 	p = (t_philo *)arg;
 	if (p->id % 2 == 0)
-		usleep(1000);
+		usleep(EVEN_DELAY);
 	while (is_running(p->data) && p->meals != 0)
 	{
 		if (p->data->philos_num == 1)
@@ -62,7 +62,7 @@ void	*philo_routine(void *arg)
 		action_print(p->data, ft_time_ms(), p->id, "is sleeping");
 		action_sleep(p->data, p->data->slp_time);
 		action_print(p->data, ft_time_ms(), p->id, "is thinking");
-		usleep(1000);
+		usleep(THINK_DELAY);
 	}
 	return (NULL);
 }
@@ -76,7 +76,7 @@ void	*monitor_routine(void *arg)
 	{
 		check_death(data, data->philos);
 		check_meals(data, data->philos);
-		usleep(100);
+		usleep(MONITOR_DELAY);
 	}
 	return (NULL);
 }
