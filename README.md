@@ -22,6 +22,10 @@ To eat, a philosopher must pick up both their left and right forks. The challeng
 
 All input arguments are validated and processed using a custom `ft_atoi_safe` function, ensuring that no value exceeds standard integer bounds `INT_MAX`. While these maximum constraints can be modified directly in the `philo.h` header file, the program enforces the following rules, definitions, and recommendations:
 
+```bash
+./philo [number_of_philosophers] [time_to_die] [time_to_eat] [time_to_sleep] [number_of_times_each_philosopher_must_eat]
+```
+
 * **Philosophers number**: The total number of philosophers and forks. It must be at least `1`. Exceeding `200` philosophers `PHILOS_MAX 200` is highly discouraged due to hardware thread limitations and operating system overhead.
 * **Time Arguments:** These parameters dictate the lifecycle of the simulation, must be at least `1`, and are strictly specified in **milliseconds**. 
   * *`time_to_die`*: If a philosopher doesn't start eating within this timeframe from the start of the simulation or their last meal, they die.
@@ -42,7 +46,7 @@ The project is structured around a decentralized execution model where each phil
 
 ### Mutex Synchronization
 
-* **Fork Mutexes:** Assigned to each individual fork to ensure no two philosophers grab the same fork at the same time. To strictly avoid deadlocks, philosophers alternate the ordering of their resource locks based on their ID parity.
+* **Fork Mutexes:** Fork that ensure no two philosophers grab the same fork at the same time. To strictly avoid deadlocks, philosophers alternate the ordering of their resource locks based on their ID parity.
 
 * **Meal Mutex:** (meal_mtx): Protects the read/write operations of state-critical variables like `last_meal` and individual meal counters.
 
@@ -52,14 +56,10 @@ The project is structured around a decentralized execution model where each phil
 
 ## Data Structure
 
-### Data Structures
-
 The synchronization model relies on two main structures: a global context structure (`t_data`) and an individual state structure for each philosopher (`t_philo`).
 
 #### 1. Global Context (`t_data`)
 Stores the simulation configuration parameters, arrays for threads, and global synchronization primitives.
-
-
 ```c
 typedef struct s_data
 {
@@ -73,13 +73,13 @@ typedef struct s_data
     pthread_mutex_t run_mtx;     // Protects read/write operations of the 'running' flag
     pthread_mutex_t print_mtx;   // Synchronizes terminal output to prevent interleaved text
     pthread_mutex_t *meals_mtx;  // Array of mutexes protecting individual meal counters
-    pthread_mutex_t *forks_mtx;  // Array of mutexes protecting individual forks
+    pthread_mutex_t *forks_mtx;  // Array of mutexes acting as forks
     pthread_t       *threads;    // Array of philosopher thread identifiers
     t_philo         *philos;     // Array of individual philosopher structs
 }   t_data;
 ```
 #### 1. Philosopher State (`t_philo`)
-
+Represents each thread's individual attributes, keeping pointers to its assigned resources and the shared global data.
 ```c
 typedef struct s_philo
 {
