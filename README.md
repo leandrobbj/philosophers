@@ -27,12 +27,12 @@ All input arguments are validated and processed using a custom `ft_atoi_safe` fu
 ```
 
 * **Philosophers number**: The total number of philosophers and forks. It must be at least `1`. Exceeding `200` philosophers `PHILOS_MAX 200` is highly discouraged due to hardware thread limitations and operating system overhead.
-* **Time Arguments:** These parameters dictate the lifecycle of the simulation, must be at least `1`, and are strictly specified in **milliseconds**. 
+* **Time Arguments:** These parameters dictate the lifecycle of the simulation, must be between `60ms` and `60000ms`, and are strictly specified in **milliseconds**. 
   * *`time_to_die`*: If a philosopher doesn't start eating within this timeframe from the start of the simulation or their last meal, they die.
   * *`time_to_eat`*: The time it takes for a philosopher to eat while holding both forks.
   * *`time_to_sleep`*: The time spent sleeping.
   * *Note on Time Limits*: The maximum duration for any time argument is currently capped at one minute `TIME_MAX 60000LL` in the header. Testing with larger values such as hours or days is not recommended, as the simulation would take too long to conclude.
-* **Meals number** *(Optional)*: If this argument is not provided, the simulation runs indefinitely until a philosopher dies. If specified, it allows the simulation to terminate safely once everyone has eaten the required amount, up to a maximum defined by `MEALS_MAX 10000`.
+* **Meals number**: If this argument is not provided, the simulation runs indefinitely until a philosopher dies. If specified, it allows the simulation to terminate safely once everyone has eaten the required amount, up to a maximum defined by `MEALS_MAX 10000`.
 
 ## Algorithm
 
@@ -48,7 +48,7 @@ The project is structured around a decentralized execution model where each phil
 
 * **Fork Mutexes:** Fork that ensure no two philosophers grab the same fork at the same time. To strictly avoid deadlocks, philosophers alternate the ordering of their resource locks based on their ID parity.
 
-* **Meal Mutex:** (meal_mtx): Protects the read/write operations of state-critical variables like `last_meal` and individual meal counters.
+* **Meal Mutex:** Protects the read/write operations of state-critical variables like `last_meal` and individual meal counters.
 
 * **Run Mutex:** Guards the global state flag `running`, allowing all threads to instantly know when the simulation must stop.
 

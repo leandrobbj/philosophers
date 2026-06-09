@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 21:03:59 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/09 16:59:29 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,11 +57,11 @@ void	check_limits(int ac, char **av, t_data *d)
 		d->meals_num = -1;
 	if (d->philos_num < 1 || d->philos_num > PHILOS_MAX)
 		exit_error("required limits exceeds: ", 1);
-	if (d->die_time < 1 || d->die_time > TIME_MAX)
+	if (d->die_time < TIME_MIN || d->die_time > TIME_MAX)
 		exit_error("required limits exceeds: ", 2);
-	if (d->eat_time < 1 || d->eat_time > TIME_MAX)
+	if (d->eat_time < TIME_MIN || d->eat_time > TIME_MAX)
 		exit_error("required limits exceeds: ", 3);
-	if (d->slp_time < 1 || d->slp_time > TIME_MAX)
+	if (d->slp_time < TIME_MIN || d->slp_time > TIME_MAX)
 		exit_error("required limits exceeds: ", 4);
 	if (ac == 6 && (d->meals_num < 1 || d->meals_num > MEALS_MAX))
 		exit_error("required limits exceeds: ", 5);
