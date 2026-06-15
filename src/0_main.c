@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 21:49:09 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/15 09:47:22 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,8 @@ void	*philo_routine(void *arg)
 		action_print(p->data, ft_time_ms(), p->id, "is sleeping");
 		action_sleep(p->data, p->data->slp_time);
 		action_print(p->data, ft_time_ms(), p->id, "is thinking");
-		usleep(THINK_DELAY);
+		if (p->data->philos_num % 2 != 0)
+			action_sleep(p->data, 2 * p->data->eat_time - p->data->slp_time);
 	}
 	return (NULL);
 }
