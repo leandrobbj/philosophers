@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 16:30:08 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/15 09:49:15 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/15 09:51:32 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@
 # define EVEN_DELAY 1000	//1ms
 # define SLEEP_DELAY 1000
 # define MONITOR_DELAY 500
-
 
 typedef struct s_philo
 {
