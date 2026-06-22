@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   2_actions.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
+/*   By: lbraga <lbraga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/09 18:21:56 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/22 12:33:38 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,9 @@ void	check_death(t_data *d, t_philo *p)
 		time = ft_time_ms();
 		if (time - p[i].last_meal > d->die_time)
 		{
-			pthread_mutex_lock(&d->run_mtx);
-			d->running = 0;
-			pthread_mutex_unlock(&d->run_mtx);
+			stop_running(d);
 			pthread_mutex_unlock(p[i].meal_mtx);
-			pthread_mutex_lock(&d->print_mtx);
-			printf("%lld\t%d\t%s\n", time - d->start_time, p[i].id, "died");
-			pthread_mutex_unlock(&d->print_mtx);
+			action_print(d, time, p[i].id, "died");
 			return ;
 		}
 		pthread_mutex_unlock(p[i].meal_mtx);
@@ -42,7 +38,7 @@ void	check_meals(t_data *d, t_philo *p)
 {
 	int	i;
 
-	if (d->running == 0 || d->meals_num == -1)
+	if (!is_running(d) || d->meals_num == -1)
 		return ;
 	i = 0;
 	while (i < d->philos_num)
@@ -56,8 +52,10 @@ void	check_meals(t_data *d, t_philo *p)
 		pthread_mutex_unlock(p[i].meal_mtx);
 		i++;
 	}
-	d->running = 0;
+	stop_running(d);
+	pthread_mutex_lock(&d->print_mtx);
 	printf("All meals have been eaten\n");
+	pthread_mutex_unlock(&d->print_mtx);
 }
 
 void	action_eat(t_philo *p)
