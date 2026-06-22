@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   3_exit.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
+/*   By: lbraga <lbraga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/07 11:36:23 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/22 12:47:07 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,13 @@
 
 void	clean_exit_error(t_data *d, int i, char flag, char *err)
 {
+	stop_running(d);
 	join_destroy_free(d, i, flag);
 	exit_error(err, 0);
 }
 
 void	join_destroy_free(t_data *d, int i, char flag)
 {
-	pthread_mutex_lock(&d->run_mtx);
-	d->running = 0;
-	pthread_mutex_unlock(&d->run_mtx);
 	if (flag)
 	{
 		if (flag == 't')
