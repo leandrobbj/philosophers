@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philo.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
+/*   By: lbraga <lbraga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 16:30:08 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/15 09:51:32 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/22 12:25:28 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ void		action_eat(t_philo *p);
 void		action_print(t_data *d, long long time, int id, char *str);
 void		action_sleep(t_data *d, long long total);
 int			is_running(t_data *d);
+void		stop_running(t_data *d);
 long long	ft_time_ms(void);
 void		ft_putstr_fd(char *s, int fd);
 int			ft_atoi_safe(const char *nptr, int *result);

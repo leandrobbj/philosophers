@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   4_utils.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
+/*   By: lbraga <lbraga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/08 21:19:13 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/22 12:21:45 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,13 @@ int	is_running(t_data *d)
 	status = d->running;
 	pthread_mutex_unlock(&d->run_mtx);
 	return (status);
+}
+
+void	stop_running(t_data *d)
+{
+	pthread_mutex_lock(&d->run_mtx);
+	d->running = 0;
+	pthread_mutex_unlock(&d->run_mtx);
 }
 
 long long	ft_time_ms(void)
