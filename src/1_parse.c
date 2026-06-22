@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/15 12:59:37 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/22 12:41:05 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	check_args(int ac, char **av)
 	int	nbr;
 
 	if (ac < 5 || ac > 6)
-		exit_error("error: invalid number of arguments/n", 0);
+		exit_error("error: invalid number of arguments\n", 0);
 	i = 1;
 	while (av[i])
 	{
