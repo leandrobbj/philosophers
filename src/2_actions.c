@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/28 14:36:25 by lbraga            #+#    #+#             */
-/*   Updated: 2026/06/22 12:59:45 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/06/22 13:14:24 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,9 @@ void	check_death(t_data *d, t_philo *p)
 		{
 			stop_running(d);
 			pthread_mutex_unlock(p[i].meal_mtx);
-			action_print(d, time, p[i].id, "died");
+			pthread_mutex_lock(&d->print_mtx);
+			printf("%lld\t%d\t%s\n", time - d->start_time, p[i].id, "died");
+			pthread_mutex_unlock(&d->print_mtx);
 			return ;
 		}
 		pthread_mutex_unlock(p[i].meal_mtx);
